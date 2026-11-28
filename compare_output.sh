@@ -104,7 +104,7 @@ echo ""
 if [ "$failures" -gt 0 ]; then
     print_red "$failures output mismatch(es) found"
     echo "Inspect with e.g.:"
-    echo "  diff <(./$reference 8 -atl | sed \$'s/\\x1b\\[[0-9;]*m//g') <(./cpp/othello_cpp 8 -atl | sed \$'s/\\x1b\\[[0-9;]*m//g')"
+    printf "%s\n" "  diff <(./$reference 8 -atl | sed \$'s/\\x1b\\[[0-9;]*m//g') <(./cpp/othello_cpp 8 -atl | sed \$'s/\\x1b\\[[0-9;]*m//g')"
     exit 1
 fi
 print_green "All outputs match"

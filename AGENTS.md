@@ -83,7 +83,7 @@ unless the task explicitly targets a single language.
 - Use type hints extensively
 - Follow PEP8 style (max line length: 100 chars, not 79)
 - Use uv for dependency management (`pyproject.toml` and `uv.lock`)
-- Format and lint with ruff
+- Format and lint with ruff, and type-check with ty
 - Use colorama for terminal colors
 - Run tests with pytest
 
@@ -177,7 +177,8 @@ unless the task explicitly targets a single language.
    - Always run the language's formatter before committing
    - Fix linting issues for the specific language
    - Follow the .editorconfig settings (4 spaces, UTF-8, LF line endings)
-   - The repository uses [prek](https://prek.j178.dev) hooks configured in `.pre-commit-config.yaml`
+   - The repository uses [prek](https://prek.j178.dev) hooks configured in `.pre-commit-config.yaml`,
+     including shfmt and ShellCheck for shell scripts
 
 4. **Documentation**:
    - Update README.md if adding new languages or major features

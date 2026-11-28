@@ -15,6 +15,7 @@ OPTIONS: All options are optional
 
 # Import common functions
 DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source-path=SCRIPTDIR
 # shellcheck source=../common.sh
 source "$DIR/../common.sh"
 

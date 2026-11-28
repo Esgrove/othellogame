@@ -111,7 +111,7 @@ A lightweight review is not an exemption from it.
 - Run the scoped formatter, linter, and tests for each touched implementation
   from the matching section of `.agents/commands/all-checks.md`,
   for example `cargo fmt --check`, `cargo clippy --all-targets -- -Dwarnings`, and `cargo test` in `rust/`,
-  or `uv run ruff format --check`, `uv run ruff check`, and `uv run pytest tests` in `python/`.
+  or `uv run ruff format --check`, `uv run ruff check`, `uv run ty check`, and `uv run pytest tests` in `python/`.
 - **Shell edits**: `shfmt -d <paths>` (or `shfmt -w <paths>`) and `shellcheck -x <paths>`.
 - Run `./compare_output.sh` after rebuilding when a cleanup touches game logic or printing code.
 - Escalate to the deeper checks in `.agents/commands/all-checks.md` if a change affects public APIs,

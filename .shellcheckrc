@@ -1,0 +1,3 @@
+# `print_usage_and_exit` in common.sh takes an optional error message,
+# so calling it without arguments is intentional.
+disable=SC2119

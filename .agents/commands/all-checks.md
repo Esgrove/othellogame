@@ -66,7 +66,7 @@ The current scripts are authoritative if this checklist becomes stale.
    so do not run it in check-only mode and review any diff it produces.
    `cpp/format.sh`, `python/format.sh`, `kotlin/format.sh`, and `kotlin-native/format.sh` rewrite files,
    and `go/format.sh` does unless `--check` is given.
-   The `prek` hooks for C++, Go, Java, Kotlin, C#, Python, Rust, and TypeScript also autofix.
+   The `prek` hooks for C++, Go, Java, Kotlin, C#, Python, Rust, TypeScript, and shell scripts also autofix.
 
 ## Formatting and shared tooling
 
@@ -115,7 +115,8 @@ Run from the repository root, scoped to the selected area:
 1. `uv sync --all-groups --frozen`.
 2. `uv run ruff format --check` (or `uv run ruff format` when fixing).
 3. `uv run ruff check` (or `uv run ruff check --fix` when fixing).
-4. `uv run pytest --verbose --cov=othello tests`.
+4. `uv run ty check`.
+5. `uv run pytest --verbose --cov=othello tests`.
 
 ## Rust (`rust/`)
 

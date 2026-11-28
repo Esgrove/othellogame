@@ -56,7 +56,7 @@ for exe in "${executables[@]}"; do
     # Loop from 4 to 10
     for N in {4..10}; do
         last_line=$(./"$exe" "$N" -atl | tail -n 1)
-        formatted_number=$(printf "%02d" $N)
+        formatted_number=$(printf "%02d" "$N")
         echo "$formatted_number: $last_line"
         echo "$formatted_number: $last_line" >> "$output_file"
     done
