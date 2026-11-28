@@ -78,7 +78,7 @@ unless the task explicitly targets a single language.
 
 ## Language-Specific Guidelines
 
-### Python (`python/`, Python 3.11+)
+### Python (`python/`, Python 3.15+)
 
 - Use type hints extensively
 - Follow PEP8 style (max line length: 100 chars, not 79)

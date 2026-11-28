@@ -8,7 +8,7 @@ Akseli Lukkarila
 from dataclasses import dataclass, field
 from enum import IntEnum
 from functools import total_ordering
-from typing import Self
+from typing import NamedTuple
 
 try:
     from othello.colorprint import Color, get_color
@@ -55,7 +55,7 @@ class Disk(IntEnum):
         """Returns the disk formatted as a coloured string."""
         return get_color(self.name, self.disk_color())
 
-    def opponent(self) -> Self:
+    def opponent(self) -> Disk:
         """Return the opposing disk colour for this disk."""
         match self:
             case self.BLACK:
@@ -78,14 +78,14 @@ class Step:
     x: int
     y: int
 
-    def __add__(self, other) -> Self:
+    def __add__(self, other) -> Step:
         if isinstance(other, Step):
             return Step(self.x + other.x, self.y + other.y)
         elif len(other) == 2:
             return Step(self.x + int(other[0]), self.y + int(other[1]))
         return NotImplemented
 
-    def __iadd__(self, other) -> Self:
+    def __iadd__(self, other) -> Step:
         # += operator
         return self + other
 
@@ -127,7 +127,7 @@ class Square:
         """Get the index of this square on the board."""
         return self.y * board_size + self.x
 
-    def __add__(self, other) -> Self:
+    def __add__(self, other) -> Square:
         # enable addition for a pair of squares,
         # or a square and an iterable with two values (square + tuple etc...)
         if isinstance(other, (Square, Step)):
@@ -136,11 +136,11 @@ class Square:
             return Square(self.x + int(other[0]), self.y + int(other[1]))
         return NotImplemented
 
-    def __iadd__(self, other) -> Self:
+    def __iadd__(self, other) -> Square:
         # += operator
         return self + other
 
-    def __radd__(self, other) -> Self:
+    def __radd__(self, other) -> Square:
         # other + self
         return self + other
 
@@ -148,8 +148,7 @@ class Square:
         return f"({self.x},{self.y})"
 
 
-@dataclass(frozen=True, order=True)
-class Direction:
+class Direction(NamedTuple):
     """Represents a continuous line of squares in one direction.
 
     The step field determines the direction on the board,
@@ -158,14 +157,6 @@ class Direction:
 
     step: Step
     count: int
-
-    def __getitem__(self, key: int) -> Step | int:
-        # Enable iteration so values can be unpacked: step, count = Direction
-        if key == 0:
-            return self.step
-        elif key == 1:
-            return self.count
-        raise IndexError
 
     def __str__(self) -> str:
         return f"{self.step}:{self.count}"

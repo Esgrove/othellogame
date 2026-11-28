@@ -169,7 +169,7 @@ class Othello:
                 print_yellow(
                     f"Limiting board size to valid range {MIN_BOARD_SIZE}..{MAX_BOARD_SIZE}"
                 )
-            return clamp(ans, MIN_BOARD_SIZE, MAX_BOARD_SIZE)
+            return int(clamp(ans, MIN_BOARD_SIZE, MAX_BOARD_SIZE))
         except ValueError:
             print_warn(f"Invalid size, defaulting to {DEFAULT_BOARD_SIZE}...")
 

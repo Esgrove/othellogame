@@ -5,12 +5,14 @@ Akseli Lukkarila
 2019-2026
 """
 
+from enum import StrEnum
+
 import colorama
 
 colorama.init()
 
 
-class Color:
+class Color(StrEnum):
     """Interface to Colorama colors."""
 
     blue = colorama.Fore.BLUE

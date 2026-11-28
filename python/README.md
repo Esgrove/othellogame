@@ -24,7 +24,7 @@ Options:
 
 ## Dependencies
 
-Requires Python 3.11+
+Requires Python 3.15+
 
 Dependencies are managed with uv.
 

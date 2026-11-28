@@ -4,7 +4,7 @@ version = "4.0.0"
 description = "A simple Othello CLI game implementation in Python"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.11"
+requires-python = ">=3.15"
 authors = [
     { name = "Akseli Lukkarila", email = "esgrove@outlook.com" },
 ]
@@ -25,7 +25,9 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "ruff"
+    "ruff",
+    "ty>=0.0.112",
+    "types-colorama>=0.4.15.20260508",
 ]
 lint = [
     "pytest",
@@ -39,7 +41,8 @@ module-root = ""
 [tool.ruff]
 # https://docs.astral.sh/ruff/configuration/
 include = ["*.py", "*.pyi", "**/pyproject.toml"]
-target-version = "py311"
+# The newest target ruff supports, which covers the deferred annotations the code relies on.
+target-version = "py314"
 line-length = 100
 
 [tool.ruff.lint]
@@ -97,3 +100,8 @@ section-order = [
     "first-party",
     "local-folder",
 ]
+
+[tool.ty.environment]
+# The modules fall back to sibling imports when `othello/othello.py` runs as a script,
+# so ty also resolves the package directory as an import root.
+extra-paths = ["othello"]
