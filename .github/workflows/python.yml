@@ -54,5 +54,8 @@ jobs:
       - name: Ruff lint
         run: uv run ruff check --diff
 
+      - name: Ty type check
+        run: uv run ty check
+
       - name: Run tests
         run: uv run pytest --verbose --cov=othello tests
