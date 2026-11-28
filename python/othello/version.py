@@ -6,11 +6,11 @@ Akseli Lukkarila
 """
 
 # Updated by build script, do not edit manually!
-BUILD_TIME = "2026-07-11_2023"
-GIT_BRANCH = "unify-implementations"
-GIT_COMMIT = "cad547d"
+BUILD_TIME = "2026-11-28_2204"
+GIT_BRANCH = "main"
+GIT_COMMIT = "5e584de"
 VERSION_NUMBER = "4.0.0"
-VERSION_STRING = "Othello Python 4.0.0 2026-07-11_2023 unify-implementations cad547d"
+VERSION_STRING = "Othello Python 4.0.0 2026-11-28_2204 main 5e584de"
 
 
 def version_info() -> str:

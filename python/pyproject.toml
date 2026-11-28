@@ -41,8 +41,7 @@ module-root = ""
 [tool.ruff]
 # https://docs.astral.sh/ruff/configuration/
 include = ["*.py", "*.pyi", "**/pyproject.toml"]
-# The newest target ruff supports, which covers the deferred annotations the code relies on.
-target-version = "py314"
+target-version = "py315"
 line-length = 100
 
 [tool.ruff.lint]
