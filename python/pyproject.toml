@@ -20,13 +20,13 @@ Repository = "https://github.com/Esgrove/othellogame"
 othello = "othello.othello:main"
 
 [build-system]
-requires = ["uv_build>=0.13.10,<0.14"]
+requires = ["uv_build>=0.13.13,<0.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "ruff",
-    "ty>=0.0.112",
+    "ty>=1.2.0",
     "types-colorama>=0.4.15.20260508",
 ]
 lint = [
