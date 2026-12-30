@@ -51,7 +51,7 @@ dependencies {
         exclude(group = "com.github.ajalt.mordant", module = "mordant-jvm-graal-ffi")
     }
     // https://github.com/square/okio
-    implementation("com.squareup.okio:okio:3.18.2")
+    implementation("com.squareup.okio:okio:3.19.0")
 }
 
 java {
